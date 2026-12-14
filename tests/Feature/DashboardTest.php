@@ -20,6 +20,20 @@ class DashboardTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_notification_bell_links_to_pending_purchase_and_maintenance_requests(): void
+    {
+        $user = User::factory()->create(['role' => 'admin']);
+        PurchaseRequest::factory()->for($user, 'requester')->create(['status' => 'submitted']);
+        MaintenanceRequest::factory()->for($user, 'requester')->create(['status' => 'submitted']);
+
+        $this->actingAs($user)
+            ->get(route('purchase-requests.index'))
+            ->assertOk()
+            ->assertSee('data-pending-count="2"', false)
+            ->assertSee(route('purchase-requests.index', ['status' => 'submitted']), false)
+            ->assertSee(route('maintenance-requests.index', ['status' => 'pending']), false);
+    }
+
     public function test_landing_page_introduces_the_platform_and_links_to_sign_in(): void
     {
         $this->get(route('home'))

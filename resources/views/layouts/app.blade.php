@@ -141,14 +141,44 @@
                                     <input id="global-search" name="q" value="{{ request()->routeIs('dashboard') ? request('q') : '' }}" placeholder="Search assets, stock, requests..." class="h-10 w-40 rounded-lg border border-slate-200 bg-slate-50 pl-9 pr-3 text-sm outline-none transition focus:border-indigo-400 focus:bg-white focus:ring-4 focus:ring-indigo-100 lg:w-52 xl:w-64">
                                 </div>
                             </form>
-                            <a href="{{ route('dashboard') }}#pending-approvals" class="relative hidden h-10 w-10 items-center justify-center rounded-full border border-slate-200 text-slate-500 transition hover:bg-slate-50 hover:text-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-100 sm:flex" aria-label="Open pending approvals" title="Pending approvals and service requests">
-                                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M14.25 18.75a2.25 2.25 0 0 1-4.5 0m9-2.25H5.25l1.5-1.5v-4.125a5.25 5.25 0 1 1 10.5 0V15l1.5 1.5Z" />
-                                </svg>
-                                @if (request()->routeIs('dashboard') && $pendingApprovalsCount > 0)
-                                    <span data-pending-count="{{ $pendingApprovalsCount }}" class="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-rose-600 px-1 text-[10px] font-bold text-white">{{ $pendingApprovalsCount }}</span>
-                                @endif
-                            </a>
+                            <details class="relative">
+                                <summary class="relative flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-full border border-slate-200 text-slate-500 transition hover:bg-slate-50 hover:text-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-100" aria-label="Open pending approvals and service requests" title="Pending approvals and service requests">
+                                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M14.25 18.75a2.25 2.25 0 0 1-4.5 0m9-2.25H5.25l1.5-1.5v-4.125a5.25 5.25 0 1 1 10.5 0V15l1.5 1.5Z" />
+                                    </svg>
+                                    @if ($pendingApprovalsCount > 0)
+                                        <span data-pending-count="{{ $pendingApprovalsCount }}" class="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-rose-600 px-1 text-[10px] font-bold text-white">{{ $pendingApprovalsCount }}</span>
+                                    @endif
+                                </summary>
+                                <div class="absolute right-0 top-12 z-30 w-[min(22rem,calc(100vw-2rem))] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xl">
+                                    <div class="border-b border-slate-100 px-4 py-3">
+                                        <p class="text-sm font-semibold text-[#17243c]">Pending items</p>
+                                        <p class="mt-0.5 text-xs text-slate-500">{{ number_format($pendingApprovalsCount) }} {{ \Illuminate\Support\Str::plural('item', $pendingApprovalsCount) }} need attention</p>
+                                    </div>
+                                    <div class="divide-y divide-slate-100">
+                                        <a href="{{ route('purchase-requests.index', ['status' => 'submitted']) }}" class="flex items-center gap-3 px-4 py-3 transition hover:bg-slate-50">
+                                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-700" aria-hidden="true">
+                                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3h14v18l-3-2-4 2-4-2-3 2V3Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M8 8h8M8 12h8M8 16h3"/></svg>
+                                            </span>
+                                            <span class="min-w-0 flex-1">
+                                                <span class="block text-sm font-semibold text-slate-800">Purchase requests</span>
+                                                <span class="mt-0.5 block text-xs text-slate-500">Awaiting review</span>
+                                            </span>
+                                            <span class="flex h-6 min-w-6 items-center justify-center rounded-full bg-indigo-100 px-1.5 text-xs font-bold text-indigo-700">{{ number_format($pendingPurchaseRequestCount) }}</span>
+                                        </a>
+                                        <a href="{{ route('maintenance-requests.index', ['status' => 'pending']) }}" class="flex items-center gap-3 px-4 py-3 transition hover:bg-slate-50">
+                                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-700" aria-hidden="true">
+                                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="m14.7 6.3 3 3M12 15l-3 3m8.1-12.1a4.5 4.5 0 0 0-5.9 5.9l-7 7a2.1 2.1 0 0 0 3 3l7-7a4.5 4.5 0 0 0 5.9-5.9l-3 3-3-3 3-3Z"/></svg>
+                                            </span>
+                                            <span class="min-w-0 flex-1">
+                                                <span class="block text-sm font-semibold text-slate-800">Maintenance requests</span>
+                                                <span class="mt-0.5 block text-xs text-slate-500">Awaiting action</span>
+                                            </span>
+                                            <span class="flex h-6 min-w-6 items-center justify-center rounded-full bg-amber-100 px-1.5 text-xs font-bold text-amber-700">{{ number_format($pendingMaintenanceRequestCount) }}</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </details>
                             <div class="hidden h-8 w-px bg-slate-200 sm:block"></div>
                             @auth
                                 <div class="flex min-w-0 items-center gap-2 sm:gap-3">

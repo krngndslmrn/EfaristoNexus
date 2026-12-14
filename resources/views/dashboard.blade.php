@@ -16,7 +16,7 @@
             </div>
         </section>
 
-        <section aria-label="Dashboard summary" class="grid gap-4 sm:grid-cols-2 2xl:grid-cols-4">
+        <section id="pending-approvals" aria-label="Dashboard summary" class="scroll-mt-24 grid gap-4 sm:grid-cols-2 2xl:grid-cols-4">
             @foreach ([
                 ['label' => 'Total Materials', 'value' => $totalMaterials, 'hint' => 'Active inventory items', 'route' => 'inventory.index', 'icon' => 'box', 'tone' => 'navy'],
                 ['label' => 'Total Equipment', 'value' => $totalEquipment, 'hint' => 'Registered hardware and equipment', 'route' => 'assets.index', 'icon' => 'device', 'tone' => 'blue'],
